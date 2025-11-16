@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Trang chủ</title>
+<style>
+    /* Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #4e6bff, #8d3cff);
+        height: 100vh;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        padding: 40px 60px;
+        border-radius: 20px;
+        text-align: center;
+        width: 420px;
+        border: 1px solid rgba(255,255,255,0.3);
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        font-size: 32px;
+        margin-bottom: 15px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    p {
+        font-size: 18px;
+        opacity: 0.9;
+        margin-bottom: 25px;
+    }
+
+    ul {
+        list-style: none;
+    }
+
+    li {
+        margin: 12px 0;
+    }
+
+    a {
+        display: block;
+        padding: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 12px;
+        text-decoration: none;
+        color: white;
+        background: rgba(255, 255, 255, 0.18);
+        transition: 0.3s ease;
+        border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    a:hover {
+        background: rgba(255, 255, 255, 0.4);
+        color: #000;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Hiệu ứng ánh sáng di chuyển */
+    .glow {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        background: radial-gradient(circle, rgba(255,255,255,0.4), transparent 70%);
+        top: -80px;
+        right: -80px;
+        animation: moveGlow 7s infinite alternate ease-in-out;
+    }
+
+    @keyframes moveGlow {
+        from { transform: translate(0, 0); }
+        to   { transform: translate(-80px, 80px); }
+    }
+</style>
+</head>
+
+<body>
+    <div class="glow"></div>
+
+    <div class="container">
+        <h1>TRANG CHỦ</h1>
+        <p>Chọn bài tập bạn muốn xem:</p>
+
+        <ul>
+            <li><a href="hoca.html">🐟 Bài hồ cá (6.1.1)</a></li>
+            <li><a href="cv.html">🧑‍💼 CV cá nhân</a></li>
+            <li><a href="hanghoa.html">📦 Bài hàng hóa (tuỳ chọn)</a></li>
+        </ul>
+    </div>
+
+</body>
+</html>

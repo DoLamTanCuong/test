@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>HỒNG TRÀ PETER – GIÁNG SINH</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(#b30000, #4b0000);
+            margin: 0;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: #d10000;
+            padding: 25px;
+            text-align: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            border-bottom: 5px solid #ffffffaa;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .product, #checkout, #cart {
+            background: #ffffffdd;
+            color: black;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 12px #fff;
+            border: 3px solid #ffdddd;
+            text-align: center;
+        }
+
+        .product img {
+            width: 40%;
+            max-width: 250px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border: 3px solid #fff;
+            box-shadow: 0 0 10px #ffefef;
+        }
+
+        .product h2 {
+            color: #b30000;
+        }
+
+        .price {
+            font-size: 20px;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #d10000;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #ff4040;
+        }
+
+        #cart, #checkout {
+            display: none;
+        }
+
+        /* TUYẾT RƠI */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 15px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0.2; }
+        }
+
+        /* GIỎ HÀNG NỔI */
+        #floating-cart {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #ffffffdd;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 4px solid #ffdddd;
+            z-index: 999;
+        }
+
+        #floating-cart:hover {
+            background: #ffeeee;
+        }
+
+        #floating-cart img {
+            width: 60%;
+        }
+
+        /* badge số lượng */
+        #cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>🎄 HỒNG TRÀ PETER – MERRY CHRISTMAS 🎁</header>
+
+<div class="container">
+
+    <div id="product-list">
+
+        <div class="product">
+            <h2>Hồng trà chân châu đen</h2>
+            <img src="https://th.bing.com/th/id/R.c3bb0bb2c994fbe98f6a1f5eddedac58?rik=%2B6BWFvemISv51A&riu=http%3A%2F%2Fwww.nguyenlieutrasua.com%2Fcdn%2Fshop%2Farticles%2Ftu-lam-hong-tra-tran-chau-chuan-vi-tai-nha-voi-cac-buoc-don-gian_1024x1024.jpg%3Fv%3D1689665687&ehk=2%2FIh7tF%2FfSWbU8Zc9eoGmlcPoRqZei2Uk7wt4A13au8%3D&risl=&pid=ImgRaw&r=0">
+            <p>Thức uống quen thuộc, thêm chút không khí Noel!</p>
+            <p class="price">35.000đ</p>
+            <button onclick="addToCart('Hồng trà chân châu đen', 35000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product">
+            <h2>Peter sữa dừa</h2>
+            <img src="https://cdn.tgdd.vn/2021/09/CookRecipe/Avatar/tra-sua-dua-kieu-thai-thumbnail-1.jpg">
+            <p>Vị dừa béo thơm – thích hợp ngày lạnh.</p>
+            <p class="price">40.000đ</p>
+            <button onclick="addToCart('Peter sữa dừa', 40000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product">
+            <h2>Hồng trà kem cheese</h2>
+            <img src="https://cdn.tgdd.vn/2022/03/CookDish/cach-lam-hong-tra-kem-cheese-thom-ngon-beo-ngot-thu-la-me-avt-1200x676.jpeg">
+            <p>Ngon hơn khi thưởng thức dưới ánh đèn Giáng sinh.</p>
+            <p class="price">42.000đ</p>
+            <button onclick="addToCart('Hồng trà kem cheese', 42000)">Thêm vào giỏ</button>
+        </div>
+    </div>
+
+    <!-- TRANG GIỎ HÀNG -->
+    <div id="cart">
+        <h2>🎁 Giỏ hàng</h2>
+        <ul id="cart-items"></ul>
+        <h3>Tổng: <span id="total">0</span> đ</h3>
+        <button onclick="showCheckout()" style="background:#27ae60;">Thanh toán</button>
+        <br><br>
+        <button onclick="backToProducts()">Quay lại</button>
+    </div>
+
+    <!-- TRANG THANH TOÁN -->
+    <div id="checkout">
+        <h2>🎄 Xác nhận thông tin giao hàng</h2>
+
+        <input id="name" placeholder="Họ và tên" type="text" style="width:100%;padding:10px;margin-bottom:10px;">
+        <input id="phone" placeholder="Số điện thoại" type="text" style="width:100%;padding:10px;margin-bottom:10px;">
+        <input id="address" placeholder="Địa chỉ giao hàng" type="text" style="width:100%;padding:10px;margin-bottom:10px;">
+
+        <button onclick="confirmOrder()" style="background:#27ae60;">🎁 Xác nhận đặt hàng</button>
+        <br><br>
+        <button onclick="showCart()">Quay lại giỏ hàng</button>
+    </div>
+</div>
+
+<!-- GIỎ HÀNG NỔI -->
+<div id="floating-cart" onclick="showCart()">
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833314.png">
+    <div id="cart-count">0</div>
+</div>
+
+<script>
+    let cart = [];
+
+    function updateCartCount() {
+        document.getElementById("cart-count").innerHTML = cart.length;
+    }
+
+    function addToCart(name, price) {
+        cart.push({name, price});
+        updateCartCount();
+        alert("🎄 Đã thêm vào giỏ: " + name);
+    }
+
+    function showCart() {
+        document.getElementById("product-list").style.display = "none";
+        document.getElementById("checkout").style.display = "none";
+        document.getElementById("cart").style.display = "block";
+
+        let cartList = document.getElementById("cart-items");
+        cartList.innerHTML = "";
+
+        let total = 0;
+        cart.forEach(item => {
+            let li = document.createElement("li");
+            li.textContent = item.name + " - " + item.price + " đ";
+            cartList.appendChild(li);
+            total += item.price;
+        });
+
+        document.getElementById("total").textContent = total;
+    }
+
+    function showCheckout() {
+        document.getElementById("cart").style.display = "none";
+        document.getElementById("checkout").style.display = "block";
+    }
+
+    function backToProducts() {
+        document.getElementById("cart").style.display = "none";
+        document.getElementById("product-list").style.display = "block";
+    }
+
+    function confirmOrder() {
+        let name = document.getElementById("name").value;
+        let phone = document.getElementById("phone").value;
+        let address = document.getElementById("address").value;
+
+        if (!name || !phone || !address) {
+            alert("❗ Vui lòng nhập đầy đủ thông tin!");
+            return;
+        }
+
+        alert("🎅 ĐẶT HÀNG THÀNH CÔNG!\nCảm ơn bạn đã mua nước tại HỒNG TRÀ PETER!");
+        cart = [];
+        updateCartCount();
+        backToProducts();
+    }
+
+    /* TUYẾT RƠI */
+    function createSnow() {
+        const snow = document.createElement("div");
+        snow.classList.add("snowflake");
+        snow.innerHTML = "❄";
+        snow.style.left = Math.random() * window.innerWidth + "px";
+        snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        snow.style.fontSize = (Math.random() * 10 + 10) + "px";
+
+        document.body.appendChild(snow);
+        setTimeout(() => snow.remove(), 5000);
+    }
+    setInterval(createSnow, 150);
+</script>
+
+</body>
+</html>
+
